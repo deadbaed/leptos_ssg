@@ -277,13 +277,8 @@ impl Content {
                 }
 
                 // paragraph
-                (Event::Start(Tag::Paragraph), false) => current_view.push_str(
-                    format!(
-                        "<p class=\"{}\">",
-                        tw_join!("my-2", "text-lg", "text-justify")
-                    )
-                    .as_ref(),
-                ),
+                (Event::Start(Tag::Paragraph), false) => current_view
+                    .push_str(format!("<p class=\"{}\">", tw_join!("my-2", "text-lg")).as_ref()),
                 (Event::End(TagEnd::Paragraph), false) => {
                     current_view.push_str("</p>\n");
                     views.push(current_view.clone());
@@ -326,12 +321,7 @@ impl Content {
                     current_view.push_str(
                         format!(
                             "<a href=\"{dest_url}\" class=\"{}\">",
-                            tw_join!(
-                                "underline",
-                                "text-sky-900",
-                                "dark:text-yellow-400",
-                                "break-all"
-                            )
+                            tw_join!("underline", "text-sky-900", "dark:text-yellow-400",)
                         )
                         .as_ref(),
                     );
@@ -368,9 +358,8 @@ impl Content {
 
                 // list items
                 (Event::Start(Tag::Item), false) => {
-                    current_view.push_str(
-                        format!("<li class=\"{}\">", tw_join!("text-lg", "text-justify")).as_ref(),
-                    );
+                    current_view
+                        .push_str(format!("<li class=\"{}\">", tw_join!("text-lg")).as_ref());
                 }
                 (Event::End(TagEnd::Item), false) => {
                     current_view.push_str("</li>");
