@@ -47,7 +47,7 @@ in
     env
     ;
 
-  shell = pkgs.mkShellNoCC {
+  shell = pkgs.mkShell {
     env = env;
 
     packages =

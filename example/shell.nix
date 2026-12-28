@@ -41,7 +41,7 @@ let
   '';
 in
 
-pkgs.mkShellNoCC {
+pkgs.mkShell {
   inherit (leptos_ssg) env;
 
   packages = leptos_ssg.rustTools ++ [
