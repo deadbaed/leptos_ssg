@@ -132,6 +132,7 @@ impl Content {
         options.insert(pulldown_cmark::Options::ENABLE_PLUSES_DELIMITED_METADATA_BLOCKS);
         options.insert(pulldown_cmark::Options::ENABLE_TABLES);
         options.insert(pulldown_cmark::Options::ENABLE_TASKLISTS);
+        options.insert(pulldown_cmark::Options::ENABLE_STRIKETHROUGH);
         let parser = pulldown_cmark::Parser::new_ext(input, options);
 
         let iterator = pulldown_cmark::TextMergeStream::new(parser);
@@ -396,6 +397,16 @@ impl Content {
                 }
                 (Event::End(TagEnd::Strong), false) => {
                     current_view.push_str("</strong>");
+                    views.push(current_view.clone());
+                    current_view.clear();
+                }
+
+                // strikethrough
+                (Event::Start(Tag::Strikethrough), false) => {
+                    current_view.push_str("<s>");
+                }
+                (Event::End(TagEnd::Strikethrough), false) => {
+                    current_view.push_str("</s>");
                     views.push(current_view.clone());
                     current_view.clear();
                 }
